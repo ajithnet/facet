@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facet Technologies — Solar Energy Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sun:      #E8A020;
+      --leaf:     #2D6A3F;
+      --sky:      #EDF4F0;
+      --ink:      #1A1F1C;
+      --muted:    #5A6560;
+      --border:   #D5E3DA;
+      --white:    #FFFFFF;
+      --radius:   6px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--leaf);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span { color: var(--sun); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--leaf); }
+
+    .nav-cta {
+      background: var(--leaf);
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius);
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: #1f4d2d !important; }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 6rem 5vw 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--sky);
+      color: var(--leaf);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 8px; height: 8px;
+      background: var(--sun);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--leaf);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 440px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--leaf);
+      color: var(--white);
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: #1f4d2d; transform: translateY(-1px); }
+
+    .btn-ghost {
+      color: var(--leaf);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+
+    .btn-ghost:hover { gap: 0.65rem; }
+
+    /* Solar panel illustration */
+    .hero-visual {
+      background: var(--sky);
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-visual svg {
+      width: 80%;
+      height: auto;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats {
+      background: var(--leaf);
+      color: var(--white);
+      padding: 2.5rem 5vw;
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--sun);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      font-weight: 400;
+    }
+
+    /* ── PRODUCTS ── */
+    .products {
+      padding: 6rem 5vw;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sun);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 1.75rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--leaf);
+      box-shadow: 0 4px 20px rgba(45, 106, 63, 0.1);
+    }
+
+    .product-icon {
+      width: 44px; height: 44px;
+      background: var(--sky);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .product-icon svg { width: 22px; height: 22px; }
+
+    .product-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── WHY SOLAR ── */
+    .why {
+      background: var(--sky);
+      padding: 6rem 5vw;
+    }
+
+    .why-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-points { margin-top: 2rem; }
+
+    .why-point {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .why-point-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      background: var(--sun);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    .why-point h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .why-point p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .why-visual {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.07);
+    }
+
+    .why-visual-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .energy-bar {
+      margin-bottom: 1rem;
+    }
+
+    .energy-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+    }
+
+    .energy-bar-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1s ease;
+    }
+
+    .fill-solar  { background: var(--sun); width: 82%; }
+    .fill-wind   { background: var(--leaf); width: 61%; }
+    .fill-hydro  { background: #4A90D9; width: 45%; }
+    .fill-fossil { background: #C0C0C0; width: 29%; }
+
+    .why-note {
+      margin-top: 1.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--sky);
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 6rem 5vw;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info-icon {
+      width: 40px; height: 40px;
+      flex-shrink: 0;
+      background: var(--sky);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-info-icon svg { width: 18px; height: 18px; }
+
+    .contact-info-item h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--sun);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-info-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .field-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .field-group input,
+    .field-group textarea {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: var(--white);
+      transition: border-color 0.2s;
+      outline: none;
+      resize: vertical;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus { border-color: var(--leaf); }
+
+    .field-group textarea { min-height: 120px; }
+
+    .form-submit {
+      background: var(--leaf);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.9rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      align-self: flex-start;
+    }
+
+    .form-submit:hover { background: #1f4d2d; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 5vw;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--sun); }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    footer p { font-size: 0.82rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 5vw 3rem; }
+      .hero-visual { max-width: 400px; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .why-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 500px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Facet<span>.</span>Technologies</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why-solar">Why Solar</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Kerala's Solar Specialists</div>
+    <h1>Clean energy<br/>for your <em>home &amp; business</em></h1>
+    <p class="hero-sub">
+      Facet Technologies delivers high-quality solar photovoltaic systems, water heaters, and hybrid power plants — designed to cut your electricity bills and reduce your carbon footprint.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request a consultation</a>
+      <a href="#products" class="btn-ghost">Explore products →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky gradient -->
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D0EAF5"/>
+          <stop offset="100%" stop-color="#EDF4F0"/>
+        </linearGradient>
+        <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1A3A5C"/>
+          <stop offset="100%" stop-color="#0D2035"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#skyGrad)"/>
+      <!-- Sun -->
+      <circle cx="300" cy="70" r="36" fill="#FBBF24" opacity="0.9"/>
+      <circle cx="300" cy="70" r="50" fill="#FBBF24" opacity="0.15"/>
+      <!-- Ground -->
+      <ellipse cx="200" cy="290" rx="220" ry="40" fill="#C8DFCC" opacity="0.6"/>
+      <!-- House -->
+      <rect x="55" y="155" width="80" height="60" fill="#fff" rx="2"/>
+      <polygon points="55,155 135,155 95,115" fill="#D0E8D5"/>
+      <rect x="85" y="175" width="20" height="40" fill="#C8DFCC"/>
+      <!-- Solar panels on roof -->
+      <rect x="60" y="132" width="28" height="16" rx="2" fill="url(#panelGrad)" stroke="#2D6A3F" stroke-width="0.5"/>
+      <line x1="74" y1="132" x2="74" y2="148" stroke="#2D6A3F" stroke-width="0.5"/>
+      <line x1="60" y1="140" x2="88" y2="140" stroke="#2D6A3F" stroke-width="0.5"/>
+      <rect x="92" y="124" width="28" height="16" rx="2" fill="url(#panelGrad)" stroke="#2D6A3F" stroke-width="0.5"/>
+      <line x1="106" y1="124" x2="106" y2="140" stroke="#2D6A3F" stroke-width="0.5"/>
+      <line x1="92" y1="132" x2="120" y2="132" stroke="#2D6A3F" stroke-width="0.5"/>
+      <!-- Ground-mounted panels -->
+      <rect x="185" y="175" width="70" height="40" rx="3" fill="url(#panelGrad)" stroke="#2D6A3F" stroke-width="1" transform="rotate(-12 220 195)"/>
+      <line x1="220" y1="163" x2="220" y2="205" stroke="#2D6A3F" stroke-width="0.7" transform="rotate(-12 220 195)"/>
+      <line x1="185" y1="183" x2="255" y2="183" stroke="#2D6A3F" stroke-width="0.7" transform="rotate(-12 220 195)"/>
+      <line x1="220" y1="183" x2="220" y2="230" stroke="#888" stroke-width="1.5"/>
+      <!-- Sunrays -->
+      <line x1="300" y1="28" x2="300" y2="18" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="332" y1="38" x2="339" y2="31" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="342" y1="70" x2="353" y2="70" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="268" y1="38" x2="261" y2="31" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <line x1="258" y1="70" x2="247" y2="70" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <!-- Energy label -->
+      <rect x="280" y="140" width="90" height="32" rx="6" fill="white" opacity="0.9"/>
+      <text x="290" y="158" font-family="sans-serif" font-size="11" font-weight="600" fill="#2D6A3F">82% savings</text>
+      <circle cx="286" cy="154" r="4" fill="#E8A020"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Installations completed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">82%</span>
+      <span class="stat-label">Average bill reduction</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10 yr</span>
+      <span class="stat-label">Product warranty</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">After-sales support</span>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">Our Products</div>
+  <h2 class="section-title">Everything you need<br/>to go solar</h2>
+  <p class="section-sub">From rooftop panels to complete off-grid systems — we supply, install, and maintain the right solution for your needs and budget.</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/>
+        </svg>
+      </div>
+      <h3>Solar Power Packs</h3>
+      <p>Compact, plug-and-play solar packs ideal for homes, shops, and small offices. Reliable backup during power cuts.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+      </div>
+      <h3>Solar Water Heaters</h3>
+      <p>Racold-authorised systems for hot water throughout the year. Save up to 80% on water heating costs.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <h3>Hybrid Inverters</h3>
+      <p>Grid-tied hybrid inverters that balance solar generation, battery storage, and grid power intelligently.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <h3>Rooftop Solar Plants</h3>
+      <p>Custom-designed grid-connected photovoltaic systems for homes and commercial buildings across Kerala.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+        </svg>
+      </div>
+      <h3>Street Lighting Systems</h3>
+      <p>Autonomous solar LED street lights — perfect for colonies, campuses, and rural electrification projects.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <h3>Solar Charge Controllers</h3>
+      <p>MPPT and PWM controllers that maximise energy harvest from your panels and protect your battery bank.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SOLAR -->
+<section class="why" id="why-solar">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">Why Solar</div>
+      <h2 class="section-title">Power from sunlight — free, clean, and yours</h2>
+      <p class="section-sub">The sun delivers more energy to Kerala in one hour than the grid does in a year. Here's why going solar makes sense right now.</p>
+
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-point-num">1</div>
+          <div>
+            <h4>Dramatic bill savings</h4>
+            <p>Most households see 60–85% reductions in monthly electricity bills within the first year of installation.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">2</div>
+          <div>
+            <h4>Zero emissions</h4>
+            <p>Solar PV produces no carbon, no noise, and no pollution — a genuine contribution to a cleaner Kerala.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-num">3</div>
+          <div>
+            <h4>Government subsidies available</h4>
+            <p>MNRE subsidies cover up to 40% of the cost for residential systems. We handle all the paperwork.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-visual-title">Renewable energy score by source</div>
+
+      <div class="energy-bar">
+        <div class="energy-bar-label"><span>Solar PV</span><span>82 / 100</span></div>
+        <div class="energy-bar-track"><div class="energy-bar-fill fill-solar"></div></div>
+      </div>
+      <div class="energy-bar">
+        <div class="energy-bar-label"><span>Wind</span><span>61 / 100</span></div>
+        <div class="energy-bar-track"><div class="energy-bar-fill fill-wind"></div></div>
+      </div>
+      <div class="energy-bar">
+        <div class="energy-bar-label"><span>Hydropower</span><span>45 / 100</span></div>
+        <div class="energy-bar-track"><div class="energy-bar-fill fill-hydro"></div></div>
+      </div>
+      <div class="energy-bar">
+        <div class="energy-bar-label"><span>Fossil fuels</span><span>29 / 100</span></div>
+        <div class="energy-bar-track"><div class="energy-bar-fill fill-fossil"></div></div>
+      </div>
+
+      <p class="why-note">Score based on availability, cost efficiency, and environmental impact in South India.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Ready to go solar?</h2>
+    <p class="section-sub">Our team will assess your site, suggest the right system, and provide a no-obligation quote within 48 hours.</p>
+
+    <div style="margin-top: 2.5rem;">
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <h4>Address</h4>
+          <p>TC 33/2705-1, Nettayam, Mukkola,<br/>Thiruvananthapuram, Kerala 695013</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.58 1.25h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9a16 16 0 0 0 6.07 6.07l.73-.73a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <h4>Phone</h4>
+          <p>+91 98957 63542 &nbsp;|&nbsp; +91 90371 41225</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-info-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2D6A3F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <h4>Email</h4>
+          <p>mail@facettechnology.in</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="field-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" placeholder="Arjun Nair" />
+        </div>
+        <div class="field-group">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+      <div class="field-group">
+        <label for="interest">What are you interested in?</label>
+        <input type="text" id="interest" placeholder="e.g. Rooftop solar for my home" />
+      </div>
+      <div class="field-group">
+        <label for="message">Message (optional)</label>
+        <textarea id="message" placeholder="Any details about your property or requirements…"></textarea>
+      </div>
+      <button class="form-submit" type="button">Send enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="#">Facet<span>.</span>Technologies</a>
+    <ul class="footer-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why-solar">Why Solar</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p>© 2025 Facet Technologies, Thiruvananthapuram</p>
+  </div>
+</footer>
+
+</body>
+</html>
